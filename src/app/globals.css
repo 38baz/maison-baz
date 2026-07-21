@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --noir: #0b0b0b;
+  --anthracite: #1a1a1c;
+  --anthracite-light: #242426;
+  --bone: #f2ede1;
+  --bone-dim: #a8a29a;
+  --gold: #c9a227;
+  --gold-light: #e6c866;
+  --gold-dim: #8a7325;
+}
+
+@theme inline {
+  --color-noir: var(--noir);
+  --color-anthracite: var(--anthracite);
+  --color-anthracite-light: var(--anthracite-light);
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dim: var(--gold-dim);
+  --font-display: var(--font-display);
+  --font-plaque: var(--font-plaque);
+  --font-body: var(--font-body);
+}
+
+html {
+  background: var(--noir);
+}
+
+body {
+  background: var(--noir);
+  color: var(--bone);
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--noir);
+}
+
+/* thin gold scrollbar to match the plaque aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--noir);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 999px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
